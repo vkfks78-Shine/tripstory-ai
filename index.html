@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>TripStory AI</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">AI TRAVEL COMPANION</p>
+        <h1>TripStory AI</h1>
+      </div>
+      <button class="avatar" aria-label="프로필">GK</button>
+    </header>
+
+    <main id="app">
+      <section class="screen active" data-screen="home">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="live-pill"><i></i> 여행 기록 중</span>
+            <h2>오늘도 여행만 하세요.<br><strong>기록은 AI가 할게요.</strong></h2>
+            <p>GPS, 사진, 영수증과 메모를 자동으로 엮어 한 편의 여행 이야기로 만듭니다.</p>
+          </div>
+          <div class="hero-orbit"><span>✦</span></div>
+        </div>
+
+        <div class="location-card glass">
+          <div>
+            <span class="label">현재 위치</span>
+            <strong id="currentLocation">오사카 도톤보리</strong>
+            <small id="locationStatus">마지막 업데이트: 방금 전</small>
+          </div>
+          <button id="detectLocation" class="icon-btn" aria-label="현재 위치 찾기">⌖</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><span>걸은 거리</span><strong>12.8<small>km</small></strong><em>+2.4km</em></article>
+          <article class="stat-card"><span>방문 장소</span><strong>6<small>곳</small></strong><em>새 장소 2곳</em></article>
+          <article class="stat-card"><span>촬영 사진</span><strong id="photoCount">48<small>장</small></strong><em>베스트 7장</em></article>
+          <article class="stat-card"><span>오늘 지출</span><strong id="todayCost">84,300<small>원</small></strong><em>예산의 72%</em></article>
+        </div>
+
+        <button class="primary-cta" data-action="generate-diary">
+          <span>✦</span>
+          <div><strong>AI 여행일기 생성하기</strong><small>오늘의 이동, 사진, 비용을 한 번에 정리</small></div>
+          <b>→</b>
+        </button>
+
+        <div class="section-head"><h3>오늘의 타임라인</h3><button data-nav="timeline">전체보기</button></div>
+        <div class="timeline-preview">
+          <div class="timeline-line"></div>
+          <article><time>09:20</time><span class="dot airport"></span><div><strong>간사이 국제공항</strong><small>여행 시작 · 사진 5장</small></div></article>
+          <article><time>13:20</time><span class="dot food"></span><div><strong>이치란 라멘</strong><small>점심 · 1,180엔</small></div></article>
+          <article><time>17:00</time><span class="dot place"></span><div><strong>오사카성</strong><small>체류 2시간 13분 · 사진 18장</small></div></article>
+          <article><time>20:00</time><span class="dot walk"></span><div><strong>난바 야경 산책</strong><small>오늘의 베스트 순간</small></div></article>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="timeline">
+        <div class="page-title"><div><p class="eyebrow">DAY 1 · OSAKA</p><h2>여행 타임라인</h2></div><button class="icon-btn" data-action="add-event">＋</button></div>
+        <div class="map-card">
+          <div class="map-grid"></div>
+          <svg viewBox="0 0 360 180" preserveAspectRatio="none" aria-label="여행 이동 경로">
+            <path d="M20,145 C65,130 75,80 120,95 S175,35 220,58 S280,145 340,65" />
+            <circle cx="20" cy="145" r="6"/><circle cx="120" cy="95" r="6"/><circle cx="220" cy="58" r="6"/><circle cx="340" cy="65" r="8"/>
+          </svg>
+          <span class="map-badge">12.8 km · 6 places</span>
+        </div>
+        <div id="fullTimeline" class="full-timeline"></div>
+      </section>
+
+      <section class="screen" data-screen="capture">
+        <div class="page-title"><div><p class="eyebrow">SMART CAPTURE</p><h2>자동 기록 추가</h2></div></div>
+        <div class="capture-grid">
+          <label class="capture-card">
+            <input id="photoInput" type="file" accept="image/*" multiple hidden>
+            <span class="capture-icon">▧</span><strong>사진 불러오기</strong><small>사진의 시간과 위치를 분석합니다.</small>
+          </label>
+          <label class="capture-card">
+            <input id="receiptInput" type="file" accept="image/*" hidden>
+            <span class="capture-icon">▤</span><strong>영수증 스캔</strong><small>상호, 금액, 카테고리를 자동 추출합니다.</small>
+          </label>
+          <button class="capture-card" data-action="quick-note"><span class="capture-icon">✎</span><strong>빠른 메모</strong><small>지금의 기분과 기억을 남깁니다.</small></button>
+          <button class="capture-card" data-action="add-expense"><span class="capture-icon">₩</span><strong>비용 직접 입력</strong><small>현금 사용 내역도 놓치지 않습니다.</small></button>
+        </div>
+
+        <div class="analysis-card" id="analysisCard">
+          <div class="scan-visual"><div class="scan-line"></div><span>AI</span></div>
+          <div><strong>추가한 기록이 없습니다</strong><p>사진이나 영수증을 추가하면 AI 분석 결과가 이곳에 표시됩니다.</p></div>
+        </div>
+        <div id="photoGallery" class="photo-gallery"></div>
+      </section>
+
+      <section class="screen" data-screen="budget">
+        <div class="page-title"><div><p class="eyebrow">TRAVEL WALLET</p><h2>여행비 분석</h2></div><button class="icon-btn" data-action="add-expense">＋</button></div>
+        <div class="budget-total glass"><span>총 여행 경비</span><strong id="budgetTotal">1,671,000원</strong><small>예산 2,000,000원 중 83.5% 사용</small><div class="progress"><i style="width:83.5%"></i></div></div>
+        <div class="donut-wrap">
+          <div class="donut"><div><strong>1.67M</strong><small>KRW</small></div></div>
+          <div class="legend" id="budgetLegend"></div>
+        </div>
+        <div class="expense-list" id="expenseList"></div>
+      </section>
+
+      <section class="screen" data-screen="diary">
+        <div class="page-title"><div><p class="eyebrow">AI MEMORY BOOK</p><h2>여행 스토리</h2></div><button class="icon-btn" data-action="share-diary">↗</button></div>
+        <article class="story-card">
+          <div class="story-cover">
+            <span>OSAKA · DAY 1</span><h2>도시의 불빛과<br>따뜻한 한 그릇</h2><small>2026.08.15</small>
+          </div>
+          <div class="story-body">
+            <div class="mood-row"><span>오늘의 분위기</span><strong>설렘 · 활기참 · 만족</strong></div>
+            <div id="diaryText" class="diary-text">
+              <p>오늘은 오사카 여행의 첫날이었다. 간사이 공항에 도착한 뒤 난카이선을 타고 난바로 이동했다.</p>
+              <p>점심으로 따뜻한 라멘을 먹고 도톤보리의 화려한 간판 사이를 걸었다. 오후에는 오사카성에서 천천히 시간을 보냈고, 저녁에는 난바의 야경을 바라보며 하루를 마무리했다.</p>
+              <p>총 19,200보를 걸었고 오늘 사용한 금액은 약 84,300원. 가장 기억에 남는 순간은 오사카성에 불이 켜지던 저녁이었다.</p>
+            </div>
+            <button class="secondary-btn" data-action="regenerate-diary">✦ 다른 분위기로 다시 쓰기</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="active" data-nav="home"><span>⌂</span><small>홈</small></button>
+      <button data-nav="timeline"><span>⌁</span><small>타임라인</small></button>
+      <button class="capture-main" data-nav="capture"><span>＋</span></button>
+      <button data-nav="budget"><span>◔</span><small>비용</small></button>
+      <button data-nav="diary"><span>✦</span><small>스토리</small></button>
+    </nav>
+  </div>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-sheet">
+      <button id="closeModal" class="modal-close">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
